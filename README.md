@@ -102,6 +102,56 @@ Cosa è significativo:
   tutte (≈850 step), `mixed` per ultima (≈2125); `direct`, `jump` e `comp`
   non sono distinguibili fra loro.
 
+### Conclusioni
+
+Valgono per questo setup: tanti dati, modello piccolo, accuratezze vicine al
+tetto.
+
+1. **Con abbastanza dati, la traccia non serve all'accuratezza.** `direct`
+   vale quanto `split` ed è meglio delle tracce sequenziali (`jump`,
+   `comp`): la traccia è una cosa in più da imparare e, se il compito si
+   risolve "a mente", costa solo qualche errore. `comp` è la più fragile,
+   probabilmente perché ha più passi in cui sbagliare. Se le tracce aiutino
+   con pochi dati resta da vedere (regime `low`).
+2. **Chi non scrive la traccia ragiona "di nascosto"; chi la scrive, no.**
+   Il livello del caso è 0.55 per `carry` (il 45% delle somme ha il riporto)
+   e ≈0.10 per `units_sum`. `direct` codifica il carry già sul `|` (90%,
+   fino al 98% in alcuni seed); le strategie con traccia sono poco sopra il
+   caso (`jump` 0.57) e su `units_sum` esattamente al caso. Non pianificano
+   in anticipo: calcolano mentre scrivono, e la traccia è uno spazio di
+   lavoro vero, non una spiegazione a posteriori.
+3. **Usare la traccia non vuol dire dipendere dall'ultimo passo: conta la
+   forma della traccia.** `jump`, `comp` e `mixed` seguono la traccia
+   alterata nel 69–88% dei casi, quindi la risposta dipende davvero da ciò
+   che è scritto. `split` la ignora quasi sempre (1%), eppure al `|` non sa
+   ancora il risultato: lo calcola durante la traccia ma non lo legge
+   dall'ultimo passo. Ipotesi, da verificare: in `split` i passi intermedi
+   indipendenti (`40+30=70;7+6=13`) contengono già tutta l'informazione e la
+   risposta viene ricostruita da lì, mentre nelle catene sequenziali
+   l'ultimo passo è l'unico punto dove sta il risultato. In generazione
+   libera traccia e risposta sono sempre coerenti (coerenza ≈ 1.0): questa
+   infedeltà si vede solo intervenendo.
+4. **Il formato della traccia cambia la velocità di apprendimento:** `split`
+   impara circa il doppio più in fretta; `mixed`, che deve imparare tre
+   formati, è la più lenta.
+
+In sintesi: le tracce spostano il calcolo dal prompt alla traccia, ma quanto
+la risposta dipenda causalmente da ciò che è scritto lo decide la struttura
+della traccia, non il fatto di averne una. Una traccia scomposta in pezzi
+indipendenti può essere utile e poco fedele allo stesso tempo.
+
+**Limiti:** un solo regime di dati, vicino al tetto; una sola architettura,
+molto piccola; il probe prende il layer migliore valutato sul test;
+l'intervento è solo "+1 sull'ultimo passo" su 1000 problemi, e per `mixed`
+usa sempre tracce `jump`.
+
+**Prossimi passi:**
+1. `make sweep-low`: con pochi dati le tracce diventano utili?
+2. Alterare un passo intermedio di `split` (es. `7+6=14`) per verificare
+   l'ipotesi del punto 3.
+3. Probe sul `>` (`--pos answer`): dove compare il carry nelle strategie
+   con traccia?
+
 ## Esperimenti da provare
 
 1. **Efficienza dei dati**: `--max 99 --test-frac 0.8` (pochi esempi): le
