@@ -1,0 +1,34 @@
+strategia=comp train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.2366 (7s)
+[val] accuracy 0.102 | trace corretta 0.117 | coerente 0.970 | giusta-ma-traccia-errata 10 | errata-ma-traccia-giusta 21
+step   400 loss 0.0492 (14s)
+[val] accuracy 0.766 | trace corretta 0.777 | coerente 0.997 | giusta-ma-traccia-errata 2 | errata-ma-traccia-giusta 10
+step   600 loss 0.0396 (22s)
+[val] accuracy 0.834 | trace corretta 0.839 | coerente 0.998 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 4
+step   800 loss 0.0024 (30s)
+[val] accuracy 0.975 | trace corretta 0.974 | coerente 0.999 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 0
+step  1000 loss 0.0008 (38s)
+[val] accuracy 0.983 | trace corretta 0.984 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  1200 loss 0.0006 (45s)
+[val] accuracy 0.993 | trace corretta 0.994 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  1400 loss 0.0004 (53s)
+[val] accuracy 0.994 | trace corretta 0.994 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1600 loss 0.0004 (60s)
+[val] accuracy 0.994 | trace corretta 0.994 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1800 loss 0.0004 (68s)
+[val] accuracy 0.993 | trace corretta 0.993 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2000 loss 0.0003 (76s)
+[val] accuracy 0.993 | trace corretta 0.993 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 2000: miglior val 0.994 allo step 1400
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.989 | trace corretta 0.991 | coerente 1.000 | giusta-ma-traccia-errata 2 | errata-ma-traccia-giusta 6
+errori di esempio:
+  32+98|32+100=132;132-2=120>120$
+  9+83|9+80=89;89+1=90;90+1=91>91$
+  3+47|3+50=53;53-3=40>40$
+  99+4|99+1=100;100+2=102>102$
+  6+97|6+100=106;106-3=104>104$
+  5+24|5+20=25;25+4=39>39$
+  9+95|9+90=99;99+1=100;100+3=103>103$
+  32+8|32+10=42;42-2=30>30$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/comp_s8.pt

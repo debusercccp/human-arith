@@ -1,0 +1,40 @@
+strategia=mixed train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.2834 (7s)
+[val] accuracy 0.029 | trace corretta 0.016 | coerente 0.984 | giusta-ma-traccia-errata 10 | errata-ma-traccia-giusta 0
+step   400 loss 0.0774 (15s)
+[val] accuracy 0.754 | trace corretta 0.775 | coerente 0.998 | giusta-ma-traccia-errata 17 | errata-ma-traccia-giusta 34
+step   600 loss 0.0594 (22s)
+[val] accuracy 0.797 | trace corretta 0.924 | coerente 0.998 | giusta-ma-traccia-errata 6 | errata-ma-traccia-giusta 107
+step   800 loss 0.0493 (30s)
+[val] accuracy 0.906 | trace corretta 0.954 | coerente 0.998 | giusta-ma-traccia-errata 3 | errata-ma-traccia-giusta 41
+step  1000 loss 0.0412 (38s)
+[val] accuracy 0.971 | trace corretta 0.975 | coerente 0.999 | giusta-ma-traccia-errata 4 | errata-ma-traccia-giusta 7
+step  1200 loss 0.0354 (45s)
+[val] accuracy 0.985 | trace corretta 0.990 | coerente 1.000 | giusta-ma-traccia-errata 2 | errata-ma-traccia-giusta 6
+step  1400 loss 0.0347 (53s)
+[val] accuracy 0.989 | trace corretta 0.989 | coerente 0.999 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 1
+step  1600 loss 0.0368 (61s)
+[val] accuracy 0.991 | trace corretta 0.991 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1800 loss 0.0357 (68s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2000 loss 0.0372 (76s)
+[val] accuracy 0.998 | trace corretta 0.998 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2200 loss 0.0348 (84s)
+[val] accuracy 0.995 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2400 loss 0.0371 (91s)
+[val] accuracy 0.996 | trace corretta 0.998 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  2600 loss 0.0360 (99s)
+[val] accuracy 0.995 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 2600: miglior val 0.998 allo step 2000
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+[test ] accuracy 0.993 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 4
+errori di esempio:
+  51+98|51+100=151;151-2=159>159$
+  32+98|32+100=132;132-2=120>120$
+  10+39|10+40=50;0+9=9;50+9=59>59$
+  11+98|11+100=111;111-2=119>119$
+  96+4|96+4=100;100+2=102>102$
+  5+94|5+90=95;95+4=100>100$
+  11+8|11+8=20>20$
+  5+44|5+40=45;45+4=50>50$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/mixed_s4.pt

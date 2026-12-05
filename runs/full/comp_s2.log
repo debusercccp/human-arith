@@ -1,0 +1,38 @@
+strategia=comp train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.2226 (8s)
+[val] accuracy 0.117 | trace corretta 0.110 | coerente 0.987 | giusta-ma-traccia-errata 15 | errata-ma-traccia-giusta 9
+step   400 loss 0.0326 (17s)
+[val] accuracy 0.875 | trace corretta 0.881 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 6
+step   600 loss 0.0077 (28s)
+[val] accuracy 0.919 | trace corretta 0.922 | coerente 0.998 | giusta-ma-traccia-errata 3 | errata-ma-traccia-giusta 6
+step   800 loss 0.0018 (38s)
+[val] accuracy 0.975 | trace corretta 0.975 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1000 loss 0.0017 (48s)
+[val] accuracy 0.980 | trace corretta 0.980 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1200 loss 0.0008 (57s)
+[val] accuracy 0.984 | trace corretta 0.984 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1400 loss 0.0005 (66s)
+[val] accuracy 0.990 | trace corretta 0.990 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1600 loss 0.0004 (75s)
+[val] accuracy 0.989 | trace corretta 0.989 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1800 loss 0.0003 (84s)
+[val] accuracy 0.991 | trace corretta 0.991 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2000 loss 0.0003 (96s)
+[val] accuracy 0.991 | trace corretta 0.991 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2200 loss 0.0003 (105s)
+[val] accuracy 0.991 | trace corretta 0.991 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2400 loss 0.0003 (114s)
+[val] accuracy 0.991 | trace corretta 0.991 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 2400: miglior val 0.991 allo step 1800
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.989 | trace corretta 0.990 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 3
+errori di esempio:
+  80+96|80+100=180;180-4=166>166$
+  5+15|5+10=15;15+5=10>10$
+  3+16|3+20=23;23-4=29>29$
+  4+96|4+100=104;104-4=9009>109$
+  13+6|13+10=23;23-4=29>29$
+  2+77|2+80=82;82-3=89>89$
+  5+34|5+30=35;35+4=49>49$
+  99+1|99+1=10>10$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/comp_s2.pt

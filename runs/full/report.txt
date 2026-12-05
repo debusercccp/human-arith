@@ -1,0 +1,115 @@
+# regime=full (test_frac 0.2)
+
+## acc
+strategia    n   media   ±IC95     min     max
+direct       8  0.9977  0.0009  0.9960  0.9995
+split        8  0.9973  0.0009  0.9955  0.9990
+jump         8  0.9919  0.0020  0.9890  0.9960
+comp         8  0.9858  0.0033  0.9785  0.9910
+mixed        8  0.9938  0.0012  0.9915  0.9955
+
+confronto              diff        p   p Holm
+direct - split      +0.0004   0.5675   0.5675
+direct - jump       +0.0058   0.0003   0.0019 *
+direct - comp       +0.0119   0.0002   0.0016 *
+direct - mixed      +0.0039   0.0002   0.0016 *
+split - jump        +0.0054   0.0003   0.0019 *
+split - comp        +0.0115   0.0002   0.0016 *
+split - mixed       +0.0036   0.0005   0.0019 *
+jump - comp         +0.0061   0.0017   0.0051 *
+jump - mixed        -0.0018   0.1063   0.2126
+comp - mixed        -0.0079   0.0002   0.0016 *
+
+## trace_ok
+strategia    n   media   ±IC95     min     max
+split        8  0.9974  0.0009  0.9955  0.9990
+jump         8  0.9943  0.0016  0.9910  0.9960
+comp         8  0.9882  0.0034  0.9795  0.9935
+mixed        8  0.9949  0.0013  0.9925  0.9975
+
+confronto              diff        p   p Holm
+split - jump        +0.0031   0.0009   0.0037 *
+split - comp        +0.0092   0.0002   0.0009 *
+split - mixed       +0.0026   0.0036   0.0071 *
+jump - comp         +0.0061   0.0009   0.0037 *
+jump - mixed        -0.0006   0.5775   0.5775
+comp - mixed        -0.0067   0.0005   0.0023 *
+
+## carry_prompt
+strategia    n   media   ±IC95     min     max
+direct       8  0.8962  0.1174  0.5555  0.9810
+split        8  0.6407  0.0650  0.5530  0.7525
+jump         8  0.5652  0.0446  0.4765  0.6415
+comp         8  0.6806  0.0853  0.5555  0.8135
+mixed        8  0.6437  0.0908  0.4700  0.7840
+
+confronto              diff        p   p Holm
+direct - split      +0.2555   0.0017   0.0154 *
+direct - jump       +0.3310   0.0008   0.0078 *
+direct - comp       +0.2156   0.0068   0.0479 *
+direct - mixed      +0.2525   0.0031   0.0249 *
+split - jump        +0.0755   0.0423   0.2113
+split - comp        -0.0399   0.3828   1.0000
+split - mixed       -0.0030   0.9461   1.0000
+jump - comp         -0.1154   0.0152   0.0914
+jump - mixed        -0.0785   0.0923   0.3692
+comp - mixed        +0.0369   0.4875   1.0000
+
+## usum_prompt
+strategia    n   media   ±IC95     min     max
+direct       8  0.3475  0.2379  0.0800  0.8775
+split        8  0.1053  0.0269  0.0645  0.1745
+jump         8  0.0958  0.0061  0.0850  0.1035
+comp         8  0.0967  0.0133  0.0790  0.1310
+mixed        8  0.0914  0.0080  0.0815  0.1065
+
+confronto              diff        p   p Holm
+direct - split      +0.2422   0.0140   0.0979
+direct - jump       +0.2517   0.0070   0.0637
+direct - comp       +0.2508   0.0064   0.0637
+direct - mixed      +0.2561   0.0067   0.0637
+split - jump        +0.0096   0.5251   1.0000
+split - comp        +0.0086   0.5596   1.0000
+split - mixed       +0.0139   0.2932   1.0000
+jump - comp         -0.0009   0.9089   1.0000
+jump - mixed        +0.0044   0.3240   1.0000
+comp - mixed        +0.0053   0.4771   1.0000
+
+## follow
+strategia    n   media   ±IC95     min     max
+split        8  0.0125  0.0107  0.0060  0.0440
+jump         8  0.6895  0.0671  0.5530  0.7790
+comp         8  0.8781  0.0281  0.8350  0.9190
+mixed        8  0.7999  0.0599  0.6910  0.8910
+
+confronto              diff        p   p Holm
+split - jump        -0.6770   0.0002   0.0009 *
+split - comp        -0.8656   0.0002   0.0009 *
+split - mixed       -0.7874   0.0002   0.0009 *
+jump - comp         -0.1886   0.0002   0.0009 *
+jump - mixed        -0.1104   0.0115   0.0230 *
+comp - mixed        +0.0783   0.0143   0.0230 *
+
+## best_step
+strategia    n   media   ±IC95     min     max
+direct       8    1500     200    1200    2000
+split        8     850     214     600    1200
+jump         8    1425     208    1000    1800
+comp         8    1625     260    1200    2200
+mixed        8    2125     267    1800    2600
+
+confronto              diff        p   p Holm
+direct - split     +650.0000   0.0005   0.0042 *
+direct - jump      +75.0000   0.6929   0.9750
+direct - comp      -125.0000   0.4875   0.9750
+direct - mixed     -625.0000   0.0017   0.0103 *
+split - jump       -575.0000   0.0019   0.0103 *
+split - comp       -775.0000   0.0005   0.0042 *
+split - mixed      -1275.0000   0.0002   0.0016 *
+jump - comp        -200.0000   0.2438   0.7315
+jump - mixed       -700.0000   0.0006   0.0044 *
+comp - mixed       -500.0000   0.0126   0.0503
+
+diff = media(prima) - media(seconda); * = p Holm < 0.05
+test esatto a permutazione sulla differenza delle medie, bilaterale;
+correzione di Holm sui confronti a coppie dentro ciascuna metrica.

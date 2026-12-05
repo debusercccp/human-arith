@@ -1,0 +1,36 @@
+strategia=jump train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.1782 (7s)
+[val] accuracy 0.159 | trace corretta 0.287 | coerente 0.998 | giusta-ma-traccia-errata 6 | errata-ma-traccia-giusta 109
+step   400 loss 0.0186 (15s)
+[val] accuracy 0.929 | trace corretta 0.965 | coerente 1.000 | giusta-ma-traccia-errata 2 | errata-ma-traccia-giusta 31
+step   600 loss 0.0030 (22s)
+[val] accuracy 0.974 | trace corretta 0.978 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 3
+step   800 loss 0.0041 (30s)
+[val] accuracy 0.976 | trace corretta 0.979 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 2
+step  1000 loss 0.0013 (38s)
+[val] accuracy 0.988 | trace corretta 0.993 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 4
+step  1200 loss 0.0005 (45s)
+[val] accuracy 0.993 | trace corretta 0.991 | coerente 0.999 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 0
+step  1400 loss 0.0004 (53s)
+[val] accuracy 0.994 | trace corretta 0.994 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1600 loss 0.0003 (61s)
+[val] accuracy 0.995 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1800 loss 0.0003 (68s)
+[val] accuracy 0.994 | trace corretta 0.994 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2000 loss 0.0003 (76s)
+[val] accuracy 0.995 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2200 loss 0.0003 (84s)
+[val] accuracy 0.995 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 2200: miglior val 0.995 allo step 1600
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.991 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 9
+errori di esempio:
+  55+15|55+10=65;65+5=60>60$
+  61+9|61+9=60>60$
+  98+4|98+2=100;100+3=103>103$
+  4+94|4+90=94;94+4=100>100$
+  96+4|96+4=100;100+1=101>101$
+  82+7|82+7=99>99$
+  5+94|5+90=95;95+4=100>100$
+  95+4|95+4=100>100$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/jump_s8.pt

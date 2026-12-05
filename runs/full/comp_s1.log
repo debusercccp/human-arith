@@ -1,0 +1,36 @@
+strategia=comp train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.2488 (9s)
+[val] accuracy 0.106 | trace corretta 0.115 | coerente 0.985 | giusta-ma-traccia-errata 3 | errata-ma-traccia-giusta 10
+step   400 loss 0.0225 (22s)
+[val] accuracy 0.831 | trace corretta 0.833 | coerente 0.996 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 2
+step   600 loss 0.0067 (33s)
+[val] accuracy 0.949 | trace corretta 0.950 | coerente 0.996 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step   800 loss 0.0017 (42s)
+[val] accuracy 0.978 | trace corretta 0.979 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  1000 loss 0.0017 (52s)
+[val] accuracy 0.983 | trace corretta 0.988 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 4
+step  1200 loss 0.0011 (61s)
+[val] accuracy 0.971 | trace corretta 0.974 | coerente 0.998 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 2
+step  1400 loss 0.0005 (70s)
+[val] accuracy 0.993 | trace corretta 0.993 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1600 loss 0.0004 (79s)
+[val] accuracy 0.995 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1800 loss 0.0004 (90s)
+[val] accuracy 0.994 | trace corretta 0.995 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  2000 loss 0.0003 (100s)
+[val] accuracy 0.994 | trace corretta 0.994 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2200 loss 0.0003 (109s)
+[val] accuracy 0.995 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 2200: miglior val 0.995 allo step 1600
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.991 | trace corretta 0.994 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 5
+errori di esempio:
+  9+81|9+80=89;89+1=80>80$
+  13+6|13+10=23;23-4=29>29$
+  2+37|2+40=42;42-3=49>49$
+  2+97|2+100=102;102-3=109>109$
+  96+3|96+3=19>19$
+  7+53|7+50=57;57+3=50>50$
+  97+9|97+10=107;107-1=105>105$
+  3+8|3+10=13;13-2=10>10$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/comp_s1.pt

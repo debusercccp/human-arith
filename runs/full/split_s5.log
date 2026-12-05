@@ -1,0 +1,22 @@
+strategia=split train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.1288 (7s)
+[val] accuracy 0.075 | trace corretta 0.069 | coerente 0.987 | giusta-ma-traccia-errata 5 | errata-ma-traccia-giusta 0
+step   400 loss 0.0033 (14s)
+[val] accuracy 0.990 | trace corretta 0.991 | coerente 0.996 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step   600 loss 0.0025 (22s)
+[val] accuracy 0.998 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 2
+step   800 loss 0.0008 (30s)
+[val] accuracy 0.998 | trace corretta 0.998 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1000 loss 0.0006 (37s)
+[val] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 1000: miglior val 1.000 allo step 1000
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.997 | trace corretta 0.998 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+errori di esempio:
+  70+40|70+40=110>120$
+  3+8|3+8=12>12$
+  3+3|3+3=5>5$
+  9+7|9+7=15>15$
+  5+6|5+6=12>12$
+  1+1|1+1=10>10$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/split_s5.pt

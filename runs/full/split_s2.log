@@ -1,0 +1,25 @@
+strategia=split train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.1260 (8s)
+[val] accuracy 0.120 | trace corretta 0.120 | coerente 0.996 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step   400 loss 0.0022 (17s)
+[val] accuracy 0.996 | trace corretta 0.995 | coerente 0.996 | giusta-ma-traccia-errata 2 | errata-ma-traccia-giusta 0
+step   600 loss 0.0010 (26s)
+[val] accuracy 0.998 | trace corretta 0.998 | coerente 0.998 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step   800 loss 0.0012 (35s)
+[val] accuracy 0.999 | trace corretta 0.997 | coerente 0.997 | giusta-ma-traccia-errata 2 | errata-ma-traccia-giusta 0
+step  1000 loss 0.0006 (45s)
+[val] accuracy 0.999 | trace corretta 0.999 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1200 loss 0.0005 (54s)
+[val] accuracy 0.998 | trace corretta 0.999 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1400 loss 0.0004 (64s)
+[val] accuracy 0.998 | trace corretta 0.999 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 1400: miglior val 0.999 allo step 800
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.998 | trace corretta 0.998 | coerente 0.999 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 1
+errori di esempio:
+  90+20|90+20=110>120$
+  1+4|1+4=4>4$
+  1+9|1+9=9>9$
+  1+1|1+1=6>6$
+  6+8|6+8=16>16$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/split_s2.pt

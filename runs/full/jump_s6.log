@@ -1,0 +1,32 @@
+strategia=jump train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.1744 (7s)
+[val] accuracy 0.133 | trace corretta 0.217 | coerente 0.994 | giusta-ma-traccia-errata 4 | errata-ma-traccia-giusta 71
+step   400 loss 0.0057 (15s)
+[val] accuracy 0.949 | trace corretta 0.974 | coerente 0.997 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 19
+step   600 loss 0.0062 (22s)
+[val] accuracy 0.959 | trace corretta 0.961 | coerente 1.000 | giusta-ma-traccia-errata 2 | errata-ma-traccia-giusta 4
+step   800 loss 0.0015 (30s)
+[val] accuracy 0.988 | trace corretta 0.989 | coerente 0.998 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 2
+step  1000 loss 0.0006 (38s)
+[val] accuracy 0.993 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 2
+step  1200 loss 0.0005 (45s)
+[val] accuracy 0.996 | trace corretta 0.998 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  1400 loss 0.0004 (53s)
+[val] accuracy 0.996 | trace corretta 0.998 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  1600 loss 0.0004 (61s)
+[val] accuracy 0.996 | trace corretta 0.998 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  1800 loss 0.0003 (68s)
+[val] accuracy 0.996 | trace corretta 0.998 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+early stopping allo step 1800: miglior val 0.996 allo step 1200
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.994 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 6
+errori di esempio:
+  11+7|11+7=28>28$
+  11+8|11+8=29>29$
+  5+85|5+80=85;85+5=80>80$
+  35+5|35+5=30>30$
+  4+8|4+6=10>10$
+  9+7|9+1=10;10+5=15>15$
+  7+7|7+3=10;10+3=13>13$
+  5+5|5+5=10;10+1=11>11$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/jump_s6.pt

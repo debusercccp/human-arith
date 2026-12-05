@@ -1,0 +1,30 @@
+strategia=direct train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.7401 (7s)
+[val] accuracy 0.062
+step   400 loss 0.0895 (13s)
+[val] accuracy 0.826
+step   600 loss 0.0241 (20s)
+[val] accuracy 0.960
+step   800 loss 0.0076 (27s)
+[val] accuracy 0.993
+step  1000 loss 0.0341 (33s)
+[val] accuracy 0.896
+step  1200 loss 0.0016 (40s)
+[val] accuracy 0.994
+step  1400 loss 0.0007 (47s)
+[val] accuracy 0.999
+step  1600 loss 0.0006 (53s)
+[val] accuracy 0.998
+step  1800 loss 0.0005 (60s)
+[val] accuracy 0.998
+step  2000 loss 0.0005 (67s)
+[val] accuracy 0.998
+early stopping allo step 2000: miglior val 0.999 allo step 1400
+[train] accuracy 1.000
+[test ] accuracy 0.998
+errori di esempio:
+  5+15|>10$
+  91+9|>90$
+  5+85|>80$
+  7+7|>15$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/direct_s7.pt

@@ -1,0 +1,32 @@
+strategia=comp train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.2293 (7s)
+[val] accuracy 0.096 | trace corretta 0.090 | coerente 0.991 | giusta-ma-traccia-errata 10 | errata-ma-traccia-giusta 5
+step   400 loss 0.0170 (14s)
+[val] accuracy 0.882 | trace corretta 0.889 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 5
+step   600 loss 0.0046 (22s)
+[val] accuracy 0.960 | trace corretta 0.964 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 3
+step   800 loss 0.0025 (30s)
+[val] accuracy 0.984 | trace corretta 0.983 | coerente 0.999 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 0
+step  1000 loss 0.0025 (37s)
+[val] accuracy 0.990 | trace corretta 0.990 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1200 loss 0.0006 (45s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1400 loss 0.0004 (53s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1600 loss 0.0009 (60s)
+[val] accuracy 0.989 | trace corretta 0.989 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1800 loss 0.0004 (68s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 1800: miglior val 0.996 allo step 1200
+[train] accuracy 0.999 | trace corretta 0.999 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.983 | trace corretta 0.988 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 10
+errori di esempio:
+  5+75|5+70=75;75+5=70>70$
+  5+15|5+10=15;15+5=10>10$
+  3+47|3+50=53;53-3=40>40$
+  9+25|9+20=29;29+1=30;30+3=33>33$
+  82+8|82+10=92;92-2=80>80$
+  2+37|2+40=42;42-3=49>49$
+  21+9|21+10=31;31-1=20>20$
+  2+77|2+80=82;82-3=89>89$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/comp_s6.pt

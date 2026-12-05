@@ -1,0 +1,34 @@
+strategia=jump train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.1719 (8s)
+[val] accuracy 0.163 | trace corretta 0.251 | coerente 0.994 | giusta-ma-traccia-errata 3 | errata-ma-traccia-giusta 74
+step   400 loss 0.0097 (17s)
+[val] accuracy 0.934 | trace corretta 0.963 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 23
+step   600 loss 0.0030 (27s)
+[val] accuracy 0.975 | trace corretta 0.983 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 6
+step   800 loss 0.0022 (37s)
+[val] accuracy 0.979 | trace corretta 0.983 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 3
+step  1000 loss 0.0021 (46s)
+[val] accuracy 0.981 | trace corretta 0.983 | coerente 0.999 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 2
+step  1200 loss 0.0019 (55s)
+[val] accuracy 0.993 | trace corretta 0.993 | coerente 0.999 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 1
+step  1400 loss 0.0004 (64s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  1600 loss 0.0009 (75s)
+[val] accuracy 0.990 | trace corretta 0.996 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 5
+step  1800 loss 0.0003 (86s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+step  2000 loss 0.0003 (95s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+early stopping allo step 2000: miglior val 0.996 allo step 1400
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+[test ] accuracy 0.990 | trace corretta 0.994 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 7
+errori di esempio:
+  2+37|2+30=32;32+7=49>49$
+  2+77|2+70=72;72+7=89>89$
+  5+34|5+30=35;35+4=49>49$
+  7+22|7+20=27;27+2=39>39$
+  5+94|5+90=95;95+4=19>19$
+  91+9|91+9=90>90$
+  83+6|83+6=90>90$
+  99+8|99+1=100;100+5=105>105$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/jump_s2.pt

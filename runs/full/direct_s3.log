@@ -1,0 +1,27 @@
+strategia=direct train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.7200 (7s)
+[val] accuracy 0.107
+step   400 loss 0.0742 (13s)
+[val] accuracy 0.920
+step   600 loss 0.0115 (20s)
+[val] accuracy 0.979
+step   800 loss 0.0047 (27s)
+[val] accuracy 0.985
+step  1000 loss 0.0016 (33s)
+[val] accuracy 0.995
+step  1200 loss 0.0435 (40s)
+[val] accuracy 0.938
+step  1400 loss 0.0006 (47s)
+[val] accuracy 0.996
+step  1600 loss 0.0006 (53s)
+[val] accuracy 0.996
+step  1800 loss 0.0005 (60s)
+[val] accuracy 0.996
+step  2000 loss 0.0004 (67s)
+[val] accuracy 0.996
+early stopping allo step 2000: miglior val 0.996 allo step 1400
+[train] accuracy 1.000
+[test ] accuracy 1.000
+errori di esempio:
+  97+9|>107$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/direct_s3.pt

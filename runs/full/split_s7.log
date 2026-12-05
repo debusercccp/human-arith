@@ -1,0 +1,24 @@
+strategia=split train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.1294 (7s)
+[val] accuracy 0.151 | trace corretta 0.150 | coerente 0.995 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 0
+step   400 loss 0.0044 (14s)
+[val] accuracy 0.980 | trace corretta 0.981 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step   600 loss 0.0011 (22s)
+[val] accuracy 0.998 | trace corretta 0.999 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step   800 loss 0.0007 (30s)
+[val] accuracy 0.996 | trace corretta 0.998 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  1000 loss 0.0006 (37s)
+[val] accuracy 0.996 | trace corretta 0.998 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+step  1200 loss 0.0005 (45s)
+[val] accuracy 0.996 | trace corretta 0.998 | coerente 0.999 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+early stopping allo step 1200: miglior val 0.998 allo step 600
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+[test ] accuracy 0.997 | trace corretta 0.997 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 0
+errori di esempio:
+  0+20|0+20=20;0+0=1;20+1=21>21$
+  3+8|3+8=10>10$
+  4+8|4+8=13>13$
+  3+3|3+3=3>3$
+  4+4|4+4=4>4$
+  1+1|1+1=10>10$
+salvato /home/noya/Progetti/coseML/human-arith/runs/full/split_s7.pt

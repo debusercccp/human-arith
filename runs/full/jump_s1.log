@@ -1,0 +1,34 @@
+strategia=jump train=7200 test=2000 val=800 ctx=41 parametri=0.80M
+step   200 loss 0.1592 (72s)
+[val] accuracy 0.189 | trace corretta 0.306 | coerente 0.999 | giusta-ma-traccia-errata 6 | errata-ma-traccia-giusta 97
+step   400 loss 0.0166 (161s)
+[val] accuracy 0.924 | trace corretta 0.949 | coerente 1.000 | giusta-ma-traccia-errata 2 | errata-ma-traccia-giusta 22
+step   600 loss 0.0029 (266s)
+[val] accuracy 0.979 | trace corretta 0.989 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 9
+step   800 loss 0.0015 (367s)
+[val] accuracy 0.984 | trace corretta 0.983 | coerente 1.000 | giusta-ma-traccia-errata 3 | errata-ma-traccia-giusta 2
+step  1000 loss 0.0018 (466s)
+[val] accuracy 0.991 | trace corretta 0.995 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 4
+step  1200 loss 0.0013 (562s)
+[val] accuracy 0.995 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 2
+step  1400 loss 0.0004 (674s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 1
+step  1600 loss 0.0004 (774s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 1
+step  1800 loss 0.0003 (878s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 1
+step  2000 loss 0.0003 (1009s)
+[val] accuracy 0.996 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 1
+early stopping allo step 2000: miglior val 0.996 allo step 1400
+[train] accuracy 1.000 | trace corretta 1.000 | coerente 1.000 | giusta-ma-traccia-errata 0 | errata-ma-traccia-giusta 1
+[test ] accuracy 0.994 | trace corretta 0.996 | coerente 1.000 | giusta-ma-traccia-errata 1 | errata-ma-traccia-giusta 6
+errori di esempio:
+  2+97|2+90=92;92+7=100>100$
+  99+1|99+1=90>90$
+  5+7|5+7=10;10+4=14>14$
+  6+9|6+4=10;10+2=12>12$
+  4+8|4+8=10;10+3=13>13$
+  5+8|5+8=10;10+4=14>14$
+  7+7|7+3=10;10+5=15>15$
+  5+5|5+5=9>9$
+salvato /home/noya/Progetti/human-arith/runs/full/jump_s1.pt

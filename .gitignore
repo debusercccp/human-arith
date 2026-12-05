@@ -1,0 +1,4 @@
+humari/
+__pycache__/
+*.pt
+runs_progress.log
