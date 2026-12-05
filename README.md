@@ -152,6 +152,15 @@ usa sempre tracce `jump`.
 3. Probe sul `>` (`--pos answer`): dove compare il carry nelle strategie
    con traccia?
 
+## Paper
+
+[`paper/paper.pdf`](paper/paper.pdf): *Where Does the Model Do the Arithmetic?
+Human-Style Reasoning Traces, Latent Computation and Faithfulness in a Tiny
+Transformer* (in inglese). Sorgente Typst in `paper/paper.typ`, figure
+generate con `python paper/figs.py runs/full/metrics.json` (da lanciare dentro
+`paper/`); compilazione: `pip install typst matplotlib`, poi
+`python -c "import typst; typst.compile('paper.typ', output='paper.pdf')"`.
+
 ## Esperimenti da provare
 
 1. **Efficienza dei dati**: `--max 99 --test-frac 0.8` (pochi esempi): le
