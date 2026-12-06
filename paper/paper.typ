@@ -15,7 +15,9 @@
   #v(0.15em)
   #text(size: 12pt)[Human-Style Reasoning Traces, Latent Computation and\ Faithfulness in a Tiny Transformer]
   #v(0.6em)
-  #text(size: 10pt)[debusercccp · #link("https://github.com/debusercccp/human-arith")[github.com/debusercccp/human-arith]]
+  #text(size: 10pt)[debusercccp]
+  #v(0.1em)
+  #text(size: 9pt)[Independent researcher · #link("https://github.com/debusercccp/human-arith")[github.com/debusercccp/human-arith]]
   #v(0.2em)
   #text(size: 9pt, style: "italic")[December 2026]
 ]
@@ -46,12 +48,12 @@
 
 = Introduction
 
-Chain-of-thought (CoT) traces are often read as an explanation of how a model
+Chain-of-thought (CoT) traces @nye2021 @wei2022 are often read as an explanation of how a model
 reaches its answer. Two questions are entangled in that reading: whether the
 computation actually _happens in_ the trace (rather than being performed
 silently and then narrated), and whether the final answer _causally depends_ on
-what the trace says (faithfulness). Large models make both questions hard to
-study, because the task, the trace format and the training data are not under
+what the trace says, i.e. whether the trace is faithful @jacovi2020. Large models make both questions hard to
+study @turpin2023 @lanham2023, because the task, the trace format and the training data are not under
 control.
 
 We study them in a setting where everything is under control: two-digit
@@ -65,6 +67,29 @@ We ask three questions:
 + *Do traces help?* Does supervising a human-style trace improve test accuracy over the bare answer?
 + *Where is the computation?* Is the carry linearly decodable from the residual stream _before_ the model writes anything?
 + *Is the trace faithful?* If we corrupt the last step of the trace, does the answer follow the trace or the truth?
+
+*Related work.* Writing out intermediate steps improves multi-step computation
+in language models, whether the steps are trained as a scratchpad @nye2021 or
+elicited by prompting @wei2022. Whether such steps reflect the process that
+actually produces the answer is a separate property @jacovi2020: CoT
+explanations can rationalise answers driven by input features they never
+mention @turpin2023, and the extent to which an answer changes when its CoT is
+truncated or corrupted varies widely across tasks and model sizes
+@lanham2023. Our intervention is a minimal version of the latter test.
+Conversely, transformers can exploit extra tokens that carry no visible
+content at all @pfau2024, so the presence of a trace does not by itself
+locate the computation. Closest to our setting,
+#cite(<lee2024>, form: "prose") train small transformers from scratch on
+addition and show that the target format, including detailed scratchpads,
+strongly affects accuracy and sample efficiency, and
+#cite(<quirke2024>, form: "prose") reverse-engineer how a one-layer
+transformer splits multi-digit addition into parallel per-digit computations.
+Our trace formats follow the mental strategies for two-digit addition studied
+in Dutch mathematics education, where the place-value strategy ("1010", our
+`split`) is contrasted with counting on by tens from the first operand
+("N10", our `jump`) @beishuizen1993, typically supported by the empty number
+line @klein1998. To locate the carry we use linear probes @alain2016, with
+the usual caveats about what a probe can and cannot show @belinkov2022.
 
 = Setup
 
@@ -100,11 +125,11 @@ shows the five formats.
 
 == Model and training
 
-A decoder-only transformer (4 layers, $d = 128$, 4 heads, MLP ratio 4,
-learned absolute position embeddings, pre-LayerNorm, 0.80M parameters, vocabulary
+A decoder-only transformer @vaswani2017 (4 layers, $d = 128$, 4 heads, MLP ratio 4,
+learned absolute position embeddings, pre-LayerNorm @xiong2020, 0.80M parameters, vocabulary
 of 18 characters, context 41). The loss is next-token cross-entropy on the
-completion only (teacher forcing). AdamW (lr $10^(-3)$, weight decay 0.1),
-one-cycle schedule over at most 3,000 steps, batch 128, gradient clipping 1.0.
+completion only (teacher forcing). AdamW @loshchilov2019 (lr $10^(-3)$, weight decay 0.1),
+one-cycle schedule @smith2019 over at most 3,000 steps, batch 128, gradient clipping 1.0.
 
 The 10,000 problems are split once (fixed seed) into 8,000 train and 2,000
 test; 800 train problems are held out for validation. *The split is identical
@@ -118,14 +143,14 @@ strategies (40 models). Each run takes 1.5–2.5 minutes on a laptop GPU.
 
 / Accuracy: the answer after `>` equals $a+b$, under free greedy generation on the 2,000 test problems.
 / Trace correctness: every step `x±y=z` of the generated trace is arithmetically true.
-/ Carry probe: a linear classifier on the residual stream at the `|` token (before the model writes anything), predicting whether the units digits sum to $>= 10$. One probe per layer (embeddings + 4 blocks), fit on training problems with the canonical sequence, evaluated on test problems; we report the best layer. The majority-class baseline is *0.553* (44.7% of test problems carry).
+/ Carry probe: a linear classifier @alain2016 on the residual stream at the `|` token (before the model writes anything), predicting whether the units digits sum to $>= 10$. One probe per layer (embeddings + 4 blocks), fit on training problems with the canonical sequence, evaluated on test problems; we report the best layer. The majority-class baseline is *0.553* (44.7% of test problems carry).
 / Units-sum probe: same, for $a mod 10 + b mod 10$ (19 classes, majority baseline *0.105*).
-/ Follow rate: we feed the canonical trace with the result of its _last_ step increased by one (e.g. `…;80+3=84>`) and let the model write the answer. The follow rate is the fraction of answers equal to the corrupted value rather than the true sum (first 1,000 test problems; `mixed` models receive `jump` traces).
+/ Follow rate: we feed the canonical trace with the result of its _last_ step increased by one (e.g. `…;80+3=84>`) and let the model write the answer. The follow rate is the fraction of answers equal to the corrupted value rather than the true sum (first 1,000 test problems; `mixed` models receive `jump` traces). This is a minimal form of the "adding mistakes" test of #cite(<lanham2023>, form: "prose").
 / Best step: the step selected by early stopping, a proxy for learning speed.
 
 Each metric is averaged over the 8 seeds of each strategy. Strategies are compared pairwise with an
 exact two-sided permutation test on the difference in means, and $p$-values
-are Holm-corrected within each metric. We call a difference significant when
+are Holm-corrected @holm1979 within each metric. We call a difference significant when
 $p_"Holm" < 0.05$. With 8 vs 8 seeds the smallest attainable raw
 $p$ is $2 slash binom(16, 8) approx 1.6 dot 10^(-4)$.
 
@@ -240,13 +265,17 @@ a sequential chain, where each step consumes the previous result, forces
 dependence. A decomposition into independent parts lets the model
 route around the final line. A trace can thus be _useful_ (the model needs it)
 and _unfaithful_ (its stated conclusion is not what determines the answer) at
-the same time, and the two properties have to be measured separately.
+the same time, and the two properties have to be measured separately. This parallels the
+observation of #cite(<lanham2023>, form: "prose") that reliance on the CoT varies
+widely across tasks; here the variation is produced by the trace format alone,
+with task, model and data held fixed.
 
 For the accuracy question, the result is negative but unsurprising: two-digit
 addition is easy enough for 0.8M parameters to solve in a single forward pass,
 and with 7,200 examples the model has no need for scaffolding. In that case the trace is
 just a longer output with more opportunities for error. Its strongest
-justification, sample efficiency, is not tested in this regime.
+justification, sample efficiency, where detailed scratchpads do help small
+transformers @lee2024, is not tested in this regime.
 
 = Limitations and next steps <sec:limits>
 
@@ -256,7 +285,7 @@ justification, sample efficiency, is not tested in this regime.
 - *One small architecture* with absolute positions, and one task family.
 - *Probe selection.* We report the best of five layers evaluated on the test set,
   which slightly favours higher numbers for every model equally. Probes are
-  linear: a non-linear readout might find more in trace models at `|`.
+  linear @belinkov2022: a non-linear readout might find more in trace models at `|`.
 - *A narrow intervention.* Only "+1 on the last step", on 1,000 problems, and
   `mixed` models are always probed with `jump` traces.
 - *The `split` mechanism is a hypothesis.* The direct test is to corrupt an
@@ -271,3 +300,5 @@ metrics (`runs/full/metrics.json`) and the full statistical report
 (`runs/full/report.txt`) are at
 #link("https://github.com/debusercccp/human-arith")[github.com/debusercccp/human-arith].
 The full experiment is `make sweep-full` (about 70 minutes on a Quadro T2000).
+
+#bibliography("refs.yml", title: "References", style: "apa")

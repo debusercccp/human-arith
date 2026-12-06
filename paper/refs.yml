@@ -1,0 +1,194 @@
+wei2022:
+  type: article
+  title: Chain-of-Thought Prompting Elicits Reasoning in Large Language Models
+  author: ["Wei, Jason", "Wang, Xuezhi", "Schuurmans, Dale", "Bosma, Maarten", "Ichter, Brian", "Xia, Fei", "Chi, Ed", "Le, Quoc V.", "Zhou, Denny"]
+  date: 2022
+  url: https://arxiv.org/abs/2201.11903
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems
+    volume: 35
+
+nye2021:
+  type: article
+  title: "Show Your Work: Scratchpads for Intermediate Computation with Language Models"
+  author: ["Nye, Maxwell", "Andreassen, Anders Johan", "Gur-Ari, Guy", "Michalewski, Henryk", "Austin, Jacob", "Bieber, David", "Dohan, David", "Lewkowycz, Aitor", "Bosma, Maarten", "Luan, David", "Sutton, Charles", "Odena, Augustus"]
+  date: 2021
+  serial-number:
+    arxiv: "2112.00114"
+  url: https://arxiv.org/abs/2112.00114
+  parent:
+    type: repository
+    title: arXiv
+
+jacovi2020:
+  type: article
+  title: "Towards Faithfully Interpretable NLP Systems: How Should We Define and Evaluate Faithfulness?"
+  author: ["Jacovi, Alon", "Goldberg, Yoav"]
+  date: 2020
+  page-range: 4198-4205
+  serial-number:
+    doi: 10.18653/v1/2020.acl-main.386
+  parent:
+    type: proceedings
+    title: Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics
+    publisher: Association for Computational Linguistics
+
+turpin2023:
+  type: article
+  title: "Language Models Don't Always Say What They Think: Unfaithful Explanations in Chain-of-Thought Prompting"
+  author: ["Turpin, Miles", "Michael, Julian", "Perez, Ethan", "Bowman, Samuel R."]
+  date: 2023
+  url: https://arxiv.org/abs/2305.04388
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems
+    volume: 36
+
+lanham2023:
+  type: article
+  title: Measuring Faithfulness in Chain-of-Thought Reasoning
+  author: ["Lanham, Tamera", "Chen, Anna", "Radhakrishnan, Ansh", "Steiner, Benoit", "Denison, Carson", "Hernandez, Danny", "Li, Dustin", "Durmus, Esin", "Hubinger, Evan", "Kernion, Jackson", "Lukosiute, Kamile", "Nguyen, Karina", "Cheng, Newton", "Joseph, Nicholas", "Schiefer, Nicholas", "Rausch, Oliver", "Larson, Robin", "McCandlish, Sam", "Kundu, Sandipan", "Kadavath, Saurav", "Yang, Shannon", "Henighan, Thomas", "Maxwell, Timothy", "Telleen-Lawton, Timothy", "Hume, Tristan", "Hatfield-Dodds, Zac", "Kaplan, Jared", "Brauner, Jan", "Bowman, Samuel R.", "Perez, Ethan"]
+  date: 2023
+  serial-number:
+    arxiv: "2307.13702"
+  url: https://arxiv.org/abs/2307.13702
+  parent:
+    type: repository
+    title: arXiv
+
+pfau2024:
+  type: article
+  title: "Let's Think Dot by Dot: Hidden Computation in Transformer Language Models"
+  author: ["Pfau, Jacob", "Merrill, William", "Bowman, Samuel R."]
+  date: 2024
+  serial-number:
+    arxiv: "2404.15758"
+  url: https://arxiv.org/abs/2404.15758
+  parent:
+    type: repository
+    title: arXiv
+
+lee2024:
+  type: article
+  title: Teaching Arithmetic to Small Transformers
+  author: ["Lee, Nayoung", "Sreenivasan, Kartik", "Lee, Jason D.", "Lee, Kangwook", "Papailiopoulos, Dimitris"]
+  date: 2024-05
+  url: https://arxiv.org/abs/2307.03381
+  parent:
+    type: proceedings
+    title: International Conference on Learning Representations (ICLR)
+
+quirke2024:
+  type: article
+  title: Understanding Addition in Transformers
+  author: ["Quirke, Philip", "Barez, Fazl"]
+  date: 2024-05
+  url: https://arxiv.org/abs/2310.13121
+  parent:
+    type: proceedings
+    title: International Conference on Learning Representations (ICLR)
+
+beishuizen1993:
+  type: article
+  title: Mental Strategies and Materials or Models for Addition and Subtraction up to 100 in Dutch Second Grades
+  author: ["Beishuizen, Meindert"]
+  date: 1993
+  page-range: 294-323
+  serial-number:
+    doi: 10.2307/749464
+  parent:
+    type: periodical
+    title: Journal for Research in Mathematics Education
+    volume: 24
+    issue: 4
+
+klein1998:
+  type: article
+  title: "The Empty Number Line in Dutch Second Grades: Realistic Versus Gradual Program Design"
+  author: ["Klein, Anton S.", "Beishuizen, Meindert", "Treffers, Adri"]
+  date: 1998
+  page-range: 443-464
+  parent:
+    type: periodical
+    title: Journal for Research in Mathematics Education
+    volume: 29
+    issue: 4
+
+alain2016:
+  type: article
+  title: Understanding Intermediate Layers Using Linear Classifier Probes
+  author: ["Alain, Guillaume", "Bengio, Yoshua"]
+  date: 2016
+  serial-number:
+    arxiv: "1610.01644"
+  url: https://arxiv.org/abs/1610.01644
+  parent:
+    type: repository
+    title: arXiv
+
+belinkov2022:
+  type: article
+  title: "Probing Classifiers: Promises, Shortcomings, and Advances"
+  author: ["Belinkov, Yonatan"]
+  date: 2022
+  page-range: 207-219
+  serial-number:
+    doi: 10.1162/coli_a_00422
+  parent:
+    type: periodical
+    title: Computational Linguistics
+    volume: 48
+    issue: 1
+
+vaswani2017:
+  type: article
+  title: Attention Is All You Need
+  author: ["Vaswani, Ashish", "Shazeer, Noam", "Parmar, Niki", "Uszkoreit, Jakob", "Jones, Llion", "Gomez, Aidan N.", "Kaiser, Łukasz", "Polosukhin, Illia"]
+  date: 2017
+  parent:
+    type: proceedings
+    title: Advances in Neural Information Processing Systems
+    volume: 30
+
+xiong2020:
+  type: article
+  title: On Layer Normalization in the Transformer Architecture
+  author: ["Xiong, Ruibin", "Yang, Yunchang", "He, Di", "Zheng, Kai", "Zheng, Shuxin", "Xing, Chen", "Zhang, Huishuai", "Lan, Yanyan", "Wang, Liwei", "Liu, Tie-Yan"]
+  date: 2020
+  page-range: 10524-10533
+  parent:
+    type: proceedings
+    title: Proceedings of the 37th International Conference on Machine Learning (ICML)
+
+loshchilov2019:
+  type: article
+  title: Decoupled Weight Decay Regularization
+  author: ["Loshchilov, Ilya", "Hutter, Frank"]
+  date: 2019-05
+  parent:
+    type: proceedings
+    title: International Conference on Learning Representations (ICLR)
+
+smith2019:
+  type: article
+  title: "Super-Convergence: Very Fast Training of Neural Networks Using Large Learning Rates"
+  author: ["Smith, Leslie N.", "Topin, Nicholay"]
+  date: 2019
+  parent:
+    type: proceedings
+    title: Artificial Intelligence and Machine Learning for Multi-Domain Operations Applications
+    volume: 11006
+    publisher: SPIE
+
+holm1979:
+  type: article
+  title: A Simple Sequentially Rejective Multiple Test Procedure
+  author: ["Holm, Sture"]
+  date: 1979
+  page-range: 65-70
+  parent:
+    type: periodical
+    title: Scandinavian Journal of Statistics
+    volume: 6
+    issue: 2

@@ -1,0 +1,315 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.1cm,top=2.2cm,bottom=2.2cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\newcommand{\tc}[1]{\texttt{#1}}
+\newcommand{\pholm}{p_{\mathrm{Holm}}}
+
+\title{\textbf{Where Does the Model Do the Arithmetic?}\\[0.3em]
+\large Human-Style Reasoning Traces, Latent Computation and\\ Faithfulness in a Tiny Transformer}
+\author{debusercccp\\[0.2em]
+\small Independent researcher $\cdot$ \url{https://github.com/debusercccp/human-arith}}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We train a 0.8M-parameter character-level transformer to add two numbers in
+$[0, 99]$ under five supervision formats: the bare answer (\tc{direct}) and four
+written ``reasoning traces'' modelled on strategies taught to children: place-value
+decomposition (\tc{split}), making ten on the number line (\tc{jump}), compensation
+(\tc{comp}) and a random mixture of the three (\tc{mixed}). With 8 seeds per strategy
+and exact permutation tests (Holm-corrected) we find that (i) with 7,200
+training problems, traces do not improve accuracy, and the sequential
+ones slightly but reliably hurt it (99.8\% for \tc{direct} vs 98.6\% for \tc{comp});
+(ii) linear probes show that only the \tc{direct} model encodes the carry before
+it starts writing (90\% vs.\ 57--68\% for trace models, chance 55\%), so trace
+models compute \emph{in} the trace rather than ahead of it; (iii) a causal
+intervention that corrupts the last trace step reveals that faithfulness
+depends strongly on the trace's shape: \tc{jump}, \tc{mixed} and \tc{comp}
+models copy the corrupted value 69--88\% of the time, whereas \tc{split} models
+almost never do (1.3\%) even though they demonstrably have not
+computed the answer before writing the trace. In unperturbed generation, all trace models
+are almost perfectly consistent (answer = last step), so this difference is
+invisible without intervention.
+\end{abstract}
+
+\section{Introduction}
+
+Chain-of-thought (CoT) traces \citep{nye2021,wei2022} are often read as an explanation of how a model
+reaches its answer. Two questions are entangled in that reading: whether the
+computation actually \emph{happens in} the trace (rather than being performed
+silently and then narrated), and whether the final answer \emph{causally depends} on
+what the trace says, i.e.\ whether the trace is faithful \citep{jacovi2020}. Large models make both questions hard to
+study \citep{turpin2023,lanham2023}, because the task, the trace format and the training data are not under
+control.
+
+We study them in a setting where everything is under control: two-digit
+addition, a tiny transformer trained from scratch, and five supervision
+formats that differ \emph{only} in the trace written between the prompt and the
+answer. Addition is attractive because its key intermediate variable, the
+carry from the units column, is known exactly, and because human
+pedagogy offers several qualitatively different written strategies for it.
+
+We ask three questions:
+\begin{enumerate}[leftmargin=*,itemsep=1pt]
+\item \textbf{Do traces help?} Does supervising a human-style trace improve test accuracy over the bare answer?
+\item \textbf{Where is the computation?} Is the carry linearly decodable from the residual stream \emph{before} the model writes anything?
+\item \textbf{Is the trace faithful?} If we corrupt the last step of the trace, does the answer follow the trace or the truth?
+\end{enumerate}
+
+\paragraph{Related work.} Writing out intermediate steps improves multi-step computation
+in language models, whether the steps are trained as a scratchpad \citep{nye2021} or
+elicited by prompting \citep{wei2022}. Whether such steps reflect the process that
+actually produces the answer is a separate property \citep{jacovi2020}: CoT
+explanations can rationalise answers driven by input features they never
+mention \citep{turpin2023}, and the extent to which an answer changes when its CoT is
+truncated or corrupted varies widely across tasks and model sizes
+\citep{lanham2023}. Our intervention is a minimal version of the latter test.
+Conversely, transformers can exploit extra tokens that carry no visible
+content at all \citep{pfau2024}, so the presence of a trace does not by itself
+locate the computation. Closest to our setting,
+\citet{lee2024} train small transformers from scratch on
+addition and show that the target format, including detailed scratchpads,
+strongly affects accuracy and sample efficiency, and
+\citet{quirke2024} reverse-engineer how a one-layer
+transformer splits multi-digit addition into parallel per-digit computations.
+Our trace formats follow the mental strategies for two-digit addition studied
+in Dutch mathematics education, where the place-value strategy (``1010'', our
+\tc{split}) is contrasted with counting on by tens from the first operand
+(``N10'', our \tc{jump}) \citep{beishuizen1993}, typically supported by the empty number
+line \citep{klein1998}. To locate the carry we use linear probes \citep{alain2016}, with
+the usual caveats about what a probe can and cannot show \citep{belinkov2022}.
+
+\section{Setup}
+
+\subsection{Task and trace formats}
+
+Every example is the string \tc{a+b|} followed by a completion \tc{TRACE>c\$}, where
+\tc{;} separates trace steps, \tc{>} introduces the answer $c = a+b$ and \tc{\$} ends
+the sequence. Operands range over $[0, 99]$ (10,000 problems). Table~\ref{tab:strategies}
+shows the five formats.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lll}
+\toprule
+\textbf{strategy} & \tc{47+36} & \tc{13+8} \\
+\midrule
+\tc{direct} & \tc{>83} & \tc{>21} \\
+\tc{split}  & \tc{40+30=70;7+6=13;70+13=83>83} & \tc{10+0=10;3+8=11;10+11=21>21} \\
+\tc{jump}   & \tc{47+30=77;77+3=80;80+3=83>83} & \tc{13+7=20;20+1=21>21} \\
+\tc{comp}   & \tc{47+40=87;87-4=83>83} & \tc{13+10=23;23-2=21>21} \\
+\tc{mixed}  & \multicolumn{2}{l}{one of \tc{split} / \tc{jump} / \tc{comp}, sampled uniformly per example} \\
+\bottomrule
+\end{tabular}
+\caption{Trace formats. \tc{split} adds tens and units separately and then combines
+them; \tc{jump} adds the tens of $b$ and then the units, bridging through the next
+multiple of ten when needed (``making ten''); \tc{comp} rounds $b$ up to the next ten
+and subtracts the excess (only when the units digit of $b$ is $\ge 6$, otherwise
+it falls back to \tc{jump}: 41\% of test problems use compensation). Mean trace
+lengths: 3.0 / 2.2 / 1.9 steps for split / jump / comp.}
+\label{tab:strategies}
+\end{table}
+
+\subsection{Model and training}
+
+A decoder-only transformer \citep{vaswani2017} (4 layers, $d = 128$, 4 heads, MLP ratio 4,
+learned absolute position embeddings, pre-LayerNorm \citep{xiong2020}, 0.80M parameters, vocabulary
+of 18 characters, context 41). The loss is next-token cross-entropy on the
+completion only (teacher forcing). AdamW \citep{loshchilov2019} (lr $10^{-3}$, weight decay 0.1),
+one-cycle schedule \citep{smith2019} over at most 3,000 steps, batch 128, gradient clipping 1.0.
+
+The 10,000 problems are split once (fixed seed) into 8,000 train and 2,000
+test; 800 train problems are held out for validation. \textbf{The split is identical
+for every strategy and seed}, so all models are tested on the same unseen
+problems. Training uses early stopping: validation accuracy (free greedy
+generation) is measured every 200 steps, training stops after 3 evaluations
+without improvement, and the best checkpoint is kept. We train 8 seeds for each of the 5
+strategies (40 models). Each run takes 1.5--2.5 minutes on a laptop GPU.
+
+\subsection{Measurements}
+
+\begin{description}[leftmargin=1.2em,itemsep=1pt,font=\normalfont\bfseries]
+\item[Accuracy] the answer after \tc{>} equals $a+b$, under free greedy generation on the 2,000 test problems.
+\item[Trace correctness] every step \tc{x$\pm$y=z} of the generated trace is arithmetically true.
+\item[Carry probe] a linear classifier \citep{alain2016} on the residual stream at the \tc{|} token (before the model writes anything), predicting whether the units digits sum to $\ge 10$. One probe per layer (embeddings + 4 blocks), fit on training problems with the canonical sequence, evaluated on test problems; we report the best layer. The majority-class baseline is \textbf{0.553} (44.7\% of test problems carry).
+\item[Units-sum probe] same, for $a \bmod 10 + b \bmod 10$ (19 classes, majority baseline \textbf{0.105}).
+\item[Follow rate] we feed the canonical trace with the result of its \emph{last} step increased by one (e.g.\ \tc{\ldots;80+3=84>}) and let the model write the answer. The follow rate is the fraction of answers equal to the corrupted value rather than the true sum (first 1,000 test problems; \tc{mixed} models receive \tc{jump} traces). This is a minimal form of the ``adding mistakes'' test of \citet{lanham2023}.
+\item[Best step] the step selected by early stopping, a proxy for learning speed.
+\end{description}
+
+Each metric is averaged over the 8 seeds of each strategy. Strategies are compared pairwise with an
+exact two-sided permutation test on the difference in means, and $p$-values
+are Holm-corrected \citep{holm1979} within each metric. We call a difference significant when
+$\pholm < 0.05$. With 8 vs 8 seeds the smallest attainable raw
+$p$ is $2 / \binom{16}{8} \approx 1.6 \cdot 10^{-4}$.
+
+\section{Results}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_main.pdf}
+\caption{Each dot is one seed; bars are means. (a) Test accuracy. (b, c) Best-layer
+linear-probe accuracy at the \tc{|} token, before any output; dotted lines are
+majority-class baselines.}
+\label{fig:main}
+\end{figure}
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+\textbf{metric} & \tc{direct} & \tc{split} & \tc{jump} & \tc{comp} & \tc{mixed} \\
+\midrule
+test accuracy & \textbf{.9977} & \textbf{.9973} & .9919 & .9858 & .9938 \\
+trace correct & -- & \textbf{.9974} & .9943 & .9882 & .9949 \\
+carry probe at \tc{|} (chance .553) & \textbf{.896} & .641 & .565 & .681 & .644 \\
+units-sum probe at \tc{|} (chance .105) & \textbf{.348} & .105 & .096 & .097 & .091 \\
+follow rate (+1 on last step) & -- & \textbf{.013} & .690 & .878 & .800 \\
+best step & 1500 & \textbf{850} & 1425 & 1625 & 2125 \\
+\bottomrule
+\end{tabular}
+\caption{Means over 8 seeds. 95\% confidence intervals and all pairwise tests are in
+\tc{runs/full/report.txt} of the repository.}
+\label{tab:results}
+\end{table}
+
+\subsection{Traces do not help accuracy when data is plentiful}
+
+\tc{direct} and \tc{split} are indistinguishable (99.77\% vs 99.73\%, $\pholm = 0.57$)
+and both beat \tc{jump}, \tc{comp} and \tc{mixed} ($\pholm \le 0.002$ for all six
+comparisons). \tc{comp} is the worst strategy and is significantly below every
+other one; \tc{jump} and \tc{mixed} do not differ. The gaps are small (at most 1.2
+points) but consistent: the 8 seeds of \tc{comp} and of \tc{direct} do not overlap
+(Figure~\ref{fig:main}a). Trace correctness follows the same order (\tc{split} $>$ \tc{jump} $\approx$
+\tc{mixed} $>$ \tc{comp}, all significant except \tc{jump}--\tc{mixed}), so the extra errors
+come from the trace itself: a longer sequence of operations to get right, with
+\tc{comp} adding a subtraction that no other format requires. In the example
+failures printed in the training logs, a single trace step is usually wrong
+(often by one or by ten, and often on a small operand:
+\tc{13+6=20}, \tc{3+8=10}, \tc{5+15|5+10=15;15+5=10}) and the answer then copies that step.
+
+\subsection{Only the direct model computes the carry ahead of time}
+
+At the \tc{|} token the \tc{direct} model must already prepare the answer, and it
+does: the carry is linearly decodable with 0.896 accuracy on average (up to
+0.98) against a 0.553 baseline. Every trace model is far lower (0.57--0.68),
+and the \tc{direct} vs.\ trace difference is significant for all four comparisons
+($\pholm \in [0.008, 0.048]$). The \tc{jump} model, whose trace is built
+around the carry (``bridge through ten''), is barely above chance (0.565).
+For the units sum, trace models sit exactly at chance (0.09--0.11);
+\tc{direct} reaches 0.35 on average, but with very high variance across seeds
+(0.08--0.88), so this difference does not survive Holm correction
+($\pholm \approx 0.06$).
+
+Trace models therefore do \emph{not} plan the answer and then narrate it: at the
+moment they start writing, the key intermediate quantity is not (linearly)
+present. In this setting the trace is a working memory that the model uses,
+not an explanation it writes after having already decided. In the direct
+model the same computation does take place, but silently.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_follow.pdf}
+\caption{(a) Fraction of answers that copy a last trace step corrupted by +1. (b)
+Step at which early stopping selected the checkpoint.}
+\label{fig:follow}
+\end{figure}
+
+\subsection{Faithfulness depends on the shape of the trace}
+
+The intervention produces the largest effect in the study (Figure~\ref{fig:follow}a).
+When the last step is corrupted, \tc{jump}, \tc{mixed} and \tc{comp} models output the
+corrupted value 69\%, 80\% and 88\% of the time. \tc{split} models almost never do
+(1.3\%, at most 4.4\% for a single seed): they write the true sum. All six pairwise
+comparisons are significant ($\pholm \le 0.023$).
+
+Taken together with the probe result, this is the most informative finding. The
+\tc{split} model does not know the carry when it starts writing, so it relies on the
+trace to compute the answer. Yet its answer is insensitive to the trace's final
+line. The simplest explanation compatible with the data is that in \tc{split}
+the earlier, independent steps (\tc{40+30=70;7+6=13}) already contain all
+the information needed, and the answer is read off them (or from the left-hand side
+of the final step) rather than copied from the final result. In the sequential
+formats (\tc{jump}, \tc{comp}) the running total exists \emph{only} in the latest step, so the
+answer must follow it. We have not yet tested this hypothesis (Section~\ref{sec:limits}).
+
+Under ordinary generation every trace model is almost perfectly consistent
+(the answer equals the last step's result in $\approx 100\%$ of cases), so an observer
+reading the outputs would judge all four trace formats equally ``faithful''.
+The difference only appears under intervention.
+
+\subsection{Trace format changes learning speed}
+
+\tc{split} reaches its best validation accuracy at about 850 steps, significantly earlier
+than all other strategies (Figure~\ref{fig:follow}b). \tc{mixed}, which must learn three
+formats and choose between them, is the slowest ($\approx$2,125 steps; significant against \tc{direct},
+\tc{split} and \tc{jump}). \tc{direct}, \tc{jump} and \tc{comp} do not differ.
+
+\section{Discussion}
+
+The three results fit one picture. Supervising a trace \emph{moves} the computation
+from the hidden state at the prompt into the generated tokens: the carry
+disappears from the residual stream at \tc{|} exactly in the models that are
+given a place to write it down. Moving the computation into the trace does not, however, make the
+trace a faithful account of the answer. Whether the answer causally
+depends on the trace's conclusion is decided by the structure of the trace:
+a sequential chain, where each step consumes the previous result, forces
+dependence. A decomposition into independent parts lets the model
+route around the final line. A trace can thus be \emph{useful} (the model needs it)
+and \emph{unfaithful} (its stated conclusion is not what determines the answer) at
+the same time, and the two properties have to be measured separately. This parallels the
+observation of \citet{lanham2023} that reliance on the CoT varies
+widely across tasks; here the variation is produced by the trace format alone,
+with task, model and data held fixed.
+
+For the accuracy question, the result is negative but unsurprising: two-digit
+addition is easy enough for 0.8M parameters to solve in a single forward pass,
+and with 7,200 examples the model has no need for scaffolding. In that case the trace is
+just a longer output with more opportunities for error. Its strongest
+justification, sample efficiency, where detailed scratchpads do help small
+transformers \citep{lee2024}, is not tested in this regime.
+
+\section{Limitations and next steps}
+\label{sec:limits}
+
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item \textbf{One data regime, close to ceiling.} All accuracies exceed 98.5\%. The repository
+  includes a low-data regime (1,800 training problems, 8,000 test) that has not
+  been run yet; it is the natural test of whether traces help when data is scarce.
+\item \textbf{One small architecture} with absolute positions, and one task family.
+\item \textbf{Probe selection.} We report the best of five layers evaluated on the test set,
+  which slightly favours higher numbers for every model equally. Probes are
+  linear \citep{belinkov2022}: a non-linear readout might find more in trace models at \tc{|}.
+\item \textbf{A narrow intervention.} Only ``+1 on the last step'', on 1,000 problems, and
+  \tc{mixed} models are always probed with \tc{jump} traces.
+\item \textbf{The \tc{split} mechanism is a hypothesis.} The direct test is to corrupt an
+  \emph{intermediate} step (e.g.\ \tc{7+6=14}) and check whether the answer moves.
+  Probing at \tc{>} (after the trace, \tc{probe.py -{}-pos answer}) would show where
+  the carry appears in trace models. Neither has been run yet.
+\end{itemize}
+
+\section{Reproducibility}
+
+All code (\tc{train.py}, \tc{probe.py}, \tc{sweep.py}), per-run logs, per-seed
+metrics (\tc{runs/full/metrics.json}) and the full statistical report
+(\tc{runs/full/report.txt}) are at
+\url{https://github.com/debusercccp/human-arith}.
+The full experiment is \tc{make sweep-full} (about 70 minutes on a Quadro T2000).
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\end{document}
